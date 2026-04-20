@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<h:head>
+    <title>Add Review</title>
+</h:head>
+
+<h:body>
+
+    <!-- Show logged in user -->
+    <h:outputText value="Welcome, #{userSessionBean.username}" />
+    <br/><br/>
+
+    <!-- Navigation menu -->
+    <h:outputLink value="index.xhtml">Home</h:outputLink>
+    <h:outputText value=" | " />
+    <h:outputLink value="addreview.xhtml">Add Review</h:outputLink>
+    <h:outputText value=" | " />
+    <h:outputLink value="reviews.xhtml">View Reviews</h:outputLink>
+    <h:outputText value=" | " />
+    <h:outputLink value="contact.xhtml">Contact</h:outputLink>
+    <h:outputText value=" | " />
+    <h:outputLink value="login.xhtml">Login</h:outputLink>
+
+    <br/><br/>
+
+    <h1>Add Movie Review</h1>
+
+    <!-- Form to add a review -->
+    <h:form>
+        <h:panelGrid columns="2">
+
+            <h:outputText value="Movie Title:" />
+            <h:inputText value="#{movieReviewBean.movieTitle}" required="true"
+                         requiredMessage="Please enter movie title">
+                <f:validateLength maximum="100" />
+            </h:inputText>
+
+            <h:outputText value="Reviewer Name:" />
+            <h:inputText value="#{movieReviewBean.reviewerName}" required="true"
+                         requiredMessage="Please enter your name">
+                <f:validateRegex pattern="[A-Za-z ]+" />
+            </h:inputText>
+
+            <h:outputText value="Genre:" />
+            <h:inputText value="#{movieReviewBean.genre}" required="true"
+                         requiredMessage="Please enter genre" />
+
+            <h:outputText value="Rating (1-5):" />
+            <h:inputText value="#{movieReviewBean.rating}" required="true"
+                         requiredMessage="Please enter rating">
+                <f:validateLongRange minimum="1" maximum="5" />
+            </h:inputText>
+
+            <h:outputText value="Review Text:" />
+            <h:inputText value="#{movieReviewBean.reviewText}" required="true"
+                         requiredMessage="Please enter review text">
+                <f:validateLength maximum="300" />
+            </h:inputText>
+
+            <h:outputText value="Review Date (YYYY-MM-DD):" />
+            <h:inputText value="#{movieReviewBean.reviewDate}" required="true"
+                         requiredMessage="Please enter review date" />
+
+        </h:panelGrid>
+
+        <br/>
+
+        <h:commandButton value="Submit" action="#{movieReviewBean.save}" />
+        <h:messages style="color:red" />
+    </h:form>
+
+</h:body>
+</html>

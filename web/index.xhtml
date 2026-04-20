@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<h:head>
+    <title>Movie Review System</title>
+</h:head>
+
+<f:metadata>
+    <!-- This runs before the page is shown -->
+    <!-- If user is not logged in, they are redirected to login.xhtml -->
+    <f:viewAction action="#{userSessionBean.redirectToLogin}" />
+</f:metadata>
+
+<h:body>
+
+    <!-- Main title -->
+    <h1>Welcome to the Movie Review System</h1>
+
+    <!-- Show logged in user -->
+    <h:outputText value="Welcome, #{userSessionBean.username}" />
+    <br/><br/>
+
+    <!-- Logout button -->
+    <h:form>
+        <h:commandButton value="Logout" action="#{userSessionBean.logout}" />
+    </h:form>
+
+    <br/>
+
+    <!-- Description -->
+    <p>This website allows users to add, view, edit and delete movie reviews.</p>
+
+    <hr/>
+
+    <!-- Navigation menu -->
+    <h:outputLink value="index.xhtml">Home</h:outputLink>
+    <h:outputText value=" | " />
+    <h:outputLink value="addreview.xhtml">Add Review</h:outputLink>
+    <h:outputText value=" | " />
+    <h:outputLink value="reviews.xhtml">View Reviews</h:outputLink>
+    <h:outputText value=" | " />
+    <h:outputLink value="contact.xhtml">Contact</h:outputLink>
+    <h:outputText value=" | " />
+    <h:outputLink value="login.xhtml">Login</h:outputLink>
+
+    <br/><br/>
+
+    <!-- Quick access links -->
+    <h:outputLink value="addreview.xhtml">Add a New Review</h:outputLink>
+    <h:outputText value=" | " />
+    <h:outputLink value="reviews.xhtml">See All Reviews</h:outputLink>
+
+</h:body>
+</html>

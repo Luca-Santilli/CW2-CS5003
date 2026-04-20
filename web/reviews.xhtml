@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<h:head>
+    <title>Movie Reviews</title>
+</h:head>
+
+<h:body>
+
+    <!-- Show logged in user -->
+    <h:outputText value="Welcome, #{userSessionBean.username}" />
+    <br/><br/>
+
+    <!-- Navigation menu -->
+    <h:outputLink value="index.xhtml">Home</h:outputLink>
+    <h:outputText value=" | " />
+    <h:outputLink value="addreview.xhtml">Add Review</h:outputLink>
+    <h:outputText value=" | " />
+    <h:outputLink value="reviews.xhtml">View Reviews</h:outputLink>
+    <h:outputText value=" | " />
+    <h:outputLink value="contact.xhtml">Contact</h:outputLink>
+    <h:outputText value=" | " />
+    <h:outputLink value="login.xhtml">Login</h:outputLink>
+
+    <br/><br/>
+
+    <h1>All Movie Reviews</h1>
+
+    <!-- Table showing reviews -->
+    <h:dataTable value="#{movieReviewBean.reviews}" var="review" border="1">
+
+        <h:column>
+            <f:facet name="header">ID</f:facet>
+            #{review.reviewId}
+        </h:column>
+
+        <h:column>
+            <f:facet name="header">Movie Title</f:facet>
+            #{review.movieTitle}
+        </h:column>
+
+        <h:column>
+            <f:facet name="header">Reviewer</f:facet>
+            #{review.reviewerName}
+        </h:column>
+
+        <h:column>
+            <f:facet name="header">Genre</f:facet>
+            #{review.genre}
+        </h:column>
+
+        <h:column>
+            <f:facet name="header">Rating</f:facet>
+            #{review.rating}
+        </h:column>
+
+        <h:column>
+            <f:facet name="header">Review</f:facet>
+            #{review.reviewText}
+        </h:column>
+
+        <h:column>
+            <f:facet name="header">Date</f:facet>
+            #{review.reviewDate}
+        </h:column>
+
+        <!-- Edit button -->
+        <h:column>
+            <f:facet name="header">Edit</f:facet>
+            <h:form>
+                <h:commandButton value="Edit"
+                                 action="#{movieReviewBean.loadReview(review.reviewId)}" />
+            </h:form>
+        </h:column>
+
+        <!-- Delete button -->
+        <h:column>
+            <f:facet name="header">Delete</f:facet>
+            <h:form>
+                <h:commandButton value="Delete"
+                                 action="#{movieReviewBean.delete(review.reviewId)}" />
+            </h:form>
+        </h:column>
+
+    </h:dataTable>
+
+</h:body>
+</html>
